@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  /* Sleek Dark Mode (Default) - Deep rich charcoal / near black backgrounds */
+  --background: #09090b; /* zinc-950 */
+  --foreground: #fafafa; /* zinc-50 */
+  --card: #18181b;       /* zinc-900 */
+  --border: #27272a;     /* zinc-800 */
+  
+  /* Brand Theme Tokens (Plato Emerald Green & Safety Alert Coral Red) */
+  --primary: #10b981;     /* emerald-500 */
+  --primary-glow: rgba(16, 185, 129, 0.15);
+  --destructive: #f43f5e; /* rose-500 */
+  --destructive-glow: rgba(244, 63, 94, 0.15);
+  --warning: #f59e0b;     /* amber-500 */
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Custom Micro-Animations & Effects
+   --------------------------------------------------------------------------- */
+
+/* Glowing glassmorphism panel border */
+.glass-panel {
+  background: rgba(24, 24, 27, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(39, 39, 42, 0.8);
+}
+
+.glass-panel-primary {
+  background: rgba(24, 24, 27, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2), 0 0 15px var(--primary-glow);
+}
+
+.glass-panel-destructive {
+  background: rgba(24, 24, 27, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2), 0 0 15px var(--destructive-glow);
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Microphone Sound Wave simulation */
+@keyframes sound-wave-1 {
+  0%, 100% { height: 8px; }
+  50% { height: 32px; }
+}
+
+@keyframes sound-wave-2 {
+  0%, 100% { height: 12px; }
+  50% { height: 44px; }
+}
+
+@keyframes sound-wave-3 {
+  0%, 100% { height: 6px; }
+  50% { height: 24px; }
+}
+
+.animate-wave-1 {
+  animation: sound-wave-1 0.6s ease-in-out infinite alternate;
+}
+
+.animate-wave-2 {
+  animation: sound-wave-2 0.8s ease-in-out infinite alternate;
+}
+
+.animate-wave-3 {
+  animation: sound-wave-3 0.5s ease-in-out infinite alternate;
+}
+
+/* Simulated AI thinking state sparkles */
+@keyframes sparkles {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 1.0; transform: scale(1.1); }
+}
+
+.animate-sparkles {
+  animation: sparkles 1.5s ease-in-out infinite;
+}
+
+/* Cursor typing effect cursor */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.animate-blink {
+  animation: blink 0.75s step-end infinite;
+}
+
+/* Floating mobile device shell gradient glow */
+.mobile-device-glow {
+  position: relative;
+}
+
+.mobile-device-glow::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(24, 24, 27, 0) 60%);
+  border-radius: 40px;
+  filter: blur(10px);
+}
