@@ -326,12 +326,12 @@ export default function Home() {
     const email = loginEmail.trim().toLowerCase();
     
     // Quick role verification
-    if (email === "operator.line3@plato.com" || email === "operator") {
+    if (email === "operator@workflow.com" || email === "operator.line3@plato.com" || email === "operator") {
       setCurrentRole("worker");
       // Find operator's line 3 task
       const line3Ticket = workerTickets.find(t => t.task_id === "t1") || workerTickets[0];
       handleTicketSelect(line3Ticket.id);
-    } else if (email === "manager.ops@plato.com" || email === "manager") {
+    } else if (email === "manager@workflow.com" || email === "manager.ops@plato.com" || email === "manager") {
       setCurrentRole("manager");
     } else {
       setLoginError("Invalid credentials. Try using our Quick Access Demo Roles.");
@@ -341,14 +341,14 @@ export default function Home() {
   const handleQuickLogin = (role: "worker" | "manager" | "arena") => {
     setLoginError("");
     if (role === "worker") {
-      setLoginEmail("operator.line3@plato.com");
-      setLoginPassword("********");
+      setLoginEmail("operator@workflow.com");
+      setLoginPassword("••••••••");
       setCurrentRole("worker");
       const line3Ticket = workerTickets.find(t => t.task_id === "t1") || workerTickets[0];
       handleTicketSelect(line3Ticket.id);
     } else if (role === "manager") {
-      setLoginEmail("manager.ops@plato.com");
-      setLoginPassword("********");
+      setLoginEmail("manager@workflow.com");
+      setLoginPassword("••••••••");
       setCurrentRole("manager");
     } else if (role === "arena") {
       setCurrentRole("arena");
@@ -777,63 +777,28 @@ export default function Home() {
   function renderLoginPortal() {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-6 bg-radial from-zinc-900/50 to-zinc-950">
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center glass-panel rounded-3xl overflow-hidden shadow-2xl border-zinc-800/80">
+        <div className="w-full max-w-md p-8 md:p-10 glass-panel rounded-3xl overflow-hidden shadow-2xl border-zinc-800/80 space-y-6 flex flex-col justify-center relative">
           
-          {/* Left Branding Side */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950/80 to-zinc-900 p-8 lg:p-10 flex flex-col justify-between h-full min-h-[460px] border-r border-zinc-800/40 relative">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.06),transparent_50%)]"></div>
-            
-            <div className="space-y-4 relative">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-xl shadow-emerald-500/10">
-                  <RotateCw className="w-6 h-6 text-zinc-950 animate-spin-slow" />
-                </div>
-                <div>
-                  <h1 className="text-2xl font-black tracking-tight font-sans">
-                    Work<span className="text-primary">Flow</span>
-                  </h1>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    Plato packaging
-                  </span>
-                </div>
-              </div>
-
-              <h2 className="text-xl font-bold tracking-tight text-zinc-100 leading-tight pt-4">
-                Verifiable Quality & Shift Log Accountability Engine
-              </h2>
-              <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-                Welcome to the Plato Operations Portal. Our platform uses advanced semantic AI quality managers to audit daily operator shift reports against physical target metrics, nozzle calibrations, and velocity safety logs.
-              </p>
+          {/* Top glow accent */}
+          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent"></div>
+          
+          {/* Logo Header */}
+          <div className="flex flex-col items-center justify-center text-center space-y-3">
+            <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-xl shadow-emerald-500/10">
+              <RotateCw className="w-7 h-7 text-zinc-950 animate-spin-slow" />
             </div>
-
-            <div className="space-y-3 relative pt-8 lg:pt-0">
-              <div className="p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 flex items-center gap-3">
-                <Database className="w-5 h-5 text-emerald-400 shrink-0" />
-                <div className="text-[11px]">
-                  <span className="text-zinc-500 font-semibold block uppercase tracking-wider">Storage Node</span>
-                  <span className="text-zinc-300 font-medium">Supabase / Thread-Safe Cache active</span>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 flex items-center gap-3">
-                <Cpu className="w-5 h-5 text-emerald-400 shrink-0" />
-                <div className="text-[11px]">
-                  <span className="text-zinc-500 font-semibold block uppercase tracking-wider">AI Audit Engine</span>
-                  <span className="text-zinc-300 font-medium">Groq Llama-3-70B verification</span>
-                </div>
-              </div>
+            <div>
+              <h1 className="text-2xl font-black tracking-tight font-sans">
+                Work<span className="text-primary">Flow</span>
+              </h1>
+              <p className="text-xs text-zinc-400 mt-1 max-w-[280px]">
+                Secure verification portal for automated quality auditing
+              </p>
             </div>
           </div>
 
-          {/* Right Credentials Form */}
-          <div className="lg:col-span-7 p-8 lg:p-10 space-y-6 flex flex-col justify-center">
-            <div>
-              <h3 className="text-lg font-bold tracking-tight text-zinc-50">
-                Enterprise Auth Sign-In
-              </h3>
-              <p className="text-xs text-zinc-400">Enter shift credentials below to launch your workspace dashboard.</p>
-            </div>
-
+          {/* Credentials Form */}
+          <div className="space-y-4 pt-2">
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div className="space-y-1">
                 <label className="text-[10px] uppercase font-bold tracking-wider text-zinc-400">
@@ -845,8 +810,8 @@ export default function Home() {
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="operator.line3@plato.com"
-                    className="w-full bg-zinc-900/80 border border-zinc-800 text-xs rounded-xl py-3 pl-10 pr-4 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 placeholder-zinc-600 transition-all"
+                    placeholder="operator@workflow.com"
+                    className="w-full bg-zinc-900/80 border border-zinc-800 text-xs rounded-xl py-3.5 pl-10 pr-4 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 placeholder-zinc-600 transition-all focus:border-emerald-500/30"
                   />
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 </div>
@@ -863,7 +828,7 @@ export default function Home() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-zinc-900/80 border border-zinc-800 text-xs rounded-xl py-3 pl-10 pr-4 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 placeholder-zinc-600 transition-all"
+                    className="w-full bg-zinc-900/80 border border-zinc-800 text-xs rounded-xl py-3.5 pl-10 pr-4 text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 placeholder-zinc-600 transition-all focus:border-emerald-500/30"
                   />
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                 </div>
@@ -878,17 +843,17 @@ export default function Home() {
 
               <button
                 type="submit"
-                className="w-full py-3 px-6 bg-emerald-500 hover:bg-emerald-400 border border-emerald-400 text-zinc-950 font-bold rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/5 cursor-pointer"
+                className="w-full py-3.5 px-6 bg-emerald-500 hover:bg-emerald-400 border border-emerald-400 text-zinc-950 font-bold rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/5 cursor-pointer active:scale-[0.98]"
               >
                 <span>Authorize Credentials</span>
                 <ArrowRight className="w-4 h-4 text-zinc-950" />
               </button>
             </form>
 
-            {/* Quick Access presentation accelerator */}
+            {/* Quick Access Tiles */}
             <div className="relative pt-6 border-t border-zinc-900/80">
               <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-zinc-950 px-3 text-[10px] text-zinc-500 font-bold uppercase tracking-wider">
-                Demo Access Ports
+                Quick Sign-In Ports
               </span>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -897,8 +862,8 @@ export default function Home() {
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-zinc-900/50 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/30 text-zinc-300 transition-all group cursor-pointer"
                 >
                   <Smartphone className="w-5 h-5 text-emerald-400 mb-1 group-hover:scale-105 transition-transform" />
-                  <span className="text-[10px] font-bold">Shift Operator</span>
-                  <span className="text-[8px] text-zinc-500">Submit Log Tickets</span>
+                  <span className="text-[10px] font-bold">Operator</span>
+                  <span className="text-[8px] text-zinc-500">Submit Logs</span>
                 </button>
 
                 <button
@@ -906,8 +871,8 @@ export default function Home() {
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-zinc-900/50 hover:bg-zinc-900 border border-zinc-800 hover:border-blue-500/30 text-zinc-300 transition-all group cursor-pointer"
                 >
                   <Monitor className="w-5 h-5 text-blue-400 mb-1 group-hover:scale-105 transition-transform" />
-                  <span className="text-[10px] font-bold">Shift Manager</span>
-                  <span className="text-[8px] text-zinc-500">Audit Feed & Briefing</span>
+                  <span className="text-[10px] font-bold">Manager</span>
+                  <span className="text-[8px] text-zinc-500">Audit Feed</span>
                 </button>
 
                 <button
@@ -916,7 +881,7 @@ export default function Home() {
                 >
                   <Columns className="w-5 h-5 text-purple-400 mb-1 group-hover:scale-105 transition-transform" />
                   <span className="text-[10px] font-bold">Split Arena</span>
-                  <span className="text-[8px] text-zinc-500">Perfect Presentation</span>
+                  <span className="text-[8px] text-zinc-500">Presentation</span>
                 </button>
               </div>
             </div>
